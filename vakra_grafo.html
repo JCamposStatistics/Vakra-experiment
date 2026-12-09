@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>VAKRA Lab · Grafo</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🕸️</text></svg>">
+<style>
+:root{--bg:#f3f5f7;--fg:#1c2530;--mut:#5d6b7a;--pn:#fff;--bd:#d3dbe3;--s:#1b8a6b;--c:#2f5fb3;--r:#b9770e;--o:#b23a48;--a:#7b4bb0;--ed:#98a5b3;--ee:#2f5fb3;--ec:#c9610a;--em:#7b4bb0;--eg:#0b8a99;--et:#c2185b;--el:#5d8a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12171d;--fg:#e4e9ee;--mut:#93a0ae;--pn:#1a212a;--bd:#2c3642;--s:#4fcaa4;--c:#7ea6ee;--r:#e4b04e;--o:#ee7f8b;--a:#c39af0;--ed:#5a6775;--ee:#7ea6ee;--ec:#f08f45;--em:#c39af0;--eg:#3fd0e0;--et:#f26da2;--el:#a8d84a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12171d;--fg:#e4e9ee;--mut:#93a0ae;--pn:#1a212a;--bd:#2c3642;--s:#4fcaa4;--c:#7ea6ee;--r:#e4b04e;--o:#ee7f8b;--a:#c39af0;--ed:#5a6775;--ee:#7ea6ee;--ec:#f08f45;--em:#c39af0;--eg:#3fd0e0;--et:#f26da2;--el:#a8d84a;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:10px 14px;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font:600 16px "Georgia",serif;margin:0 8px 0 0}label{display:flex;gap:5px;align-items:center;cursor:pointer}
+button{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:3px 9px;cursor:pointer}button:hover,button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--pn))}
+button:focus-visible,svg g.n:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+main{flex:1;display:flex;min-height:0}#w{flex:1;min-width:0;position:relative}svg{width:100%;height:100%;display:block;touch-action:none}
+aside{width:330px;border-left:1px solid var(--bd);background:var(--pn);overflow:auto;padding:12px 14px}
+aside h3{margin:0 0 2px;font:600 15px "Georgia",serif}aside h4{margin:12px 0 3px;font-size:13px;color:var(--mut);font-weight:600}aside p{margin:0}
+ul{margin:0;padding-left:16px}li{margin:2px 0}.bg{font-size:12px;color:var(--mut)}.pr{border:1px dashed var(--a);border-radius:4px;padding:0 5px;font-size:11px;color:var(--a)}
+.q{display:flex;flex-wrap:wrap;gap:6px;width:100%}.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.e{fill:none;stroke-width:1.4}.e.d{stroke:var(--ed)}.e.e{stroke:var(--ee)}.e.c{stroke:var(--ec);stroke-width:2.2}.e.m{stroke:var(--em);stroke-dasharray:5 3}.e.g{stroke:var(--eg);stroke-width:2.8}.e.t{stroke:var(--et);stroke-width:2.4;stroke-dasharray:2 3}.e.l{stroke:var(--el);stroke-width:2.4;stroke-dasharray:8 3 2 3}
+text{fill:var(--fg);font-size:11px;paint-order:stroke;stroke:var(--bg);stroke-width:3px}.n{cursor:grab}
+@media(max-width:760px){main{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--bd);max-height:42%}}
+</style></head><body>
+<header><h1>VAKRA Lab · mapa de información</h1><span id="ly" class="q" style="width:auto"></span><span class="bg">Preguntas al grafo:</span><span id="ps" class="q" style="width:auto"></span></header>
+<main><div id="w"><svg id="g" role="img" aria-label="Grafo de dependencias del notebook"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs></svg></div>
+<aside id="p"></aside></main>
+<script>
+const N=[
+['inp','input/‹dominio›.json','s',0,'Preguntas: uuid, domain, query y, en la capability 4, context + additional_instructions','data/train/‹capability›/input/'],
+['gold','output/‹dominio›.json','s',0,'Referencia por uuid: respuesta (answer / gold_answer) y secuencia esperada de tools con argumentos','data/train/‹capability›/output/ (el test es gated)'],
+['cfg','mcp_connection_config.yaml','s',0,'Cómo conectarse al servidor MCP de cada capability','benchmark/ del repo vakra'],
+['key','API key (Gemini / OpenAI)','s',0,'Credencial del LLM','Variable de entorno o getpass'],
+['dock','Contenedores capability_1..4','s',0,'Servidores MCP: exponen las tools (APIs) sobre las bases de datos del dominio','docker compose, deben estar Up'],
+['logf','mcp_stderr.log','o',0,'Errores y stderr de los servidores MCP','Raíz del repo'],
+['items','load_items → BenchmarkItem','c',0,'Convierte el JSON de preguntas en objetos','Celda 3'],
+['goldfn','load_gold + gold_summary','c',0,'Indexa la referencia por uuid y extrae respuesta y tools (descarta initialize_active_data)','Celda 3'],
+['llm','create_llm (parcheado)','c',0,'Gemini usa el cliente nativo de LangChain; los demás proveedores, el original','Celda 2'],
+['wrap','MCPToolWrapper (Caller)','c',0,'Entrega las tools con su esquema JSON limpio (sin null en anyOf) y registra cada llamada','Celda 2'],
+['conn','create_client_and_connect','c',0,'Abre la sesión MCP del dominio','benchmark/mcp_client.py'],
+['agent','LangGraphReActAgent','c',0,'Agente ReAct: razona, llama tools y responde (hasta MAX_ITERATIONS)','agents/agent_interface.py'],
+['run','run_question / _run_one','c',0,'Corre una pregunta en un hilo con su propio event loop y timeout','Celda 4'],
+['show','show(out)','c',0,'Pinta estado, respuesta, trayectoria y secuencia esperada','Celda 5'],
+['ui','Interfaz (widgets)','c',0,'Elige capability, dominio, pregunta, modelo e iteraciones','Celda 6'],
+['item','item (pregunta activa)','r',0,'uuid, domain, query, context, additional_instructions','Resultado de load_items'],
+['tools','Tools MCP + esquemas','r',0,'Nombre, descripción e inputSchema de cada tool disponible','Servidor MCP vía get_tools()'],
+['getdata','get_data(tool_universe_id=uuid)','r',0,'Cambia el universo de datos a la pregunta; devuelve el handle o un error','Tool get_data del servidor'],
+['handle','initial_data_handle','r',0,'Referencia a los datos iniciales (capability 1 arranca con "placeholder")','Respuesta de get_data'],
+['maxit','MAX_ITERATIONS / TIMEOUT','r',0,'Límite de pasos (10) y de tiempo (600 s)','Celda 1 y widget'],
+['trace','TRACE (trayectoria)','r',0,'Por llamada a tool: nombre, argumentos y resultado','Parche de MCPToolWrapper'],
+['resp','Respuesta del agente','r',0,'response.content normalizado a texto','Salida del agente'],
+['gans','Respuesta esperada','r',0,'Gold answer de la pregunta','gold_summary'],
+['gseq','Secuencia esperada','r',0,'Lista ordenada de tools con argumentos','gold_summary'],
+['cmp','Comparación','o',0,'Hoy solo visual, lado a lado; sin métrica automática','show'],
+['orq','Planner (orquestador)','a',1,'Descompone la pregunta en subtareas y reescribe el plan después de cada resultado','Propuesto'],
+['sel','API Selector (tools)','a',1,'Elige las tools y los argumentos de cada subtarea con los esquemas y el grafo (hoy top_k_tools=0: todas las tools)','Propuesto'],
+['evalr','Evaluador','a',1,'Compara trayectoria vs secuencia esperada y respuesta vs esperada; calcula métricas','Propuesto'],
+['diag','Diagnóstico','a',1,'Clasifica por qué falló: entidad ambigua, fuentes mal alineadas, política mal interpretada','Propuesto'],
+['gq','Agente de grafo','a',1,'Responde consultas al grafo: dependencias, impacto, tools por capability','Propuesto'],
+['rep','Reportero','a',1,'Genera CSV o HTML con resultados y trayectorias','Propuesto'],
+['csv','resultados.csv','o',1,'Una fila por pregunta: estado, tiempo, tools usadas, aciertos','Propuesto'],
+['plan','Plan online (estado)','r',1,'Subtareas con su estado y los resultados parseados hasta ahora; se reescribe en cada ciclo','Propuesto, vive en el Planner'],
+['parser','Response Parser','a',1,'Reduce la respuesta cruda de cada tool a los campos que la subtarea necesita, para no saturar el contexto','Propuesto'],
+['tb','Dataset estilo ToolBench','s',1,'Pares instrucción–solución: instrucción, tools usadas y trayectoria válida. ToolBench: 126,486 pares sobre 16,464 APIs de 49 categorías','Propuesto: se arma con input/, output/ y trayectorias válidas'],
+['gen','Generador de instrucciones','a',1,'Muestrea tools del catálogo y pide a un LLM instrucciones nuevas de una o varias tools','Propuesto'],
+['dfsdt','DFSDT (árbol con backtracking)','a',1,'En cada paso: expandir candidatos, evaluar el resultado y decidir si avanzar o retroceder a otra rama','Propuesto'],
+['ret','API Retriever','a',1,'Recupera las top-k tools relevantes para la instrucción antes del API Selector','Propuesto'],
+['toolev','ToolEval (Pass / Win rate)','a',1,'Pass rate: si la instrucción se resolvió. Win rate: si una solución le gana a otra (por ejemplo ReAct vs DFSDT)','Propuesto'],
+['tllama','Modelo ajustado (estilo ToolLLaMA)','c',1,'Modelo base afinado con el dataset para llamar tools (ToolLLaMA es LLaMA-2 de 7B)','Propuesto'],
+['linker','Tool Linker (estilo AutoLink)','a',1,'Agente que explora y va ampliando el subconjunto de tools relevantes sin ver el catálogo completo','Propuesto'],
+['vs','Entorno vectorial (E_VS)','s',1,'Índice semántico con las descripciones de tools y campos; el agente lo consulta para recuperar candidatos','Propuesto: se construye desde las tools'],
+['slinked','Subconjunto vinculado (S_linked)','r',1,'Las tools y campos que el agente decidió que hacen falta; es lo único que se pega a la petición','Propuesto'],
+['srr','SRR + tokens','o',1,'Strict recall rate: qué parte de las tools de referencia quedó dentro de S_linked, junto con los tokens gastados','Propuesto']];
+const R=[
+['inp','items','d','lee'],['items','item','d','BenchmarkItem[idx]'],['gold','goldfn','d','por uuid'],['goldfn','gans','d','respuesta'],['goldfn','gseq','d','secuencia'],
+['cfg','conn','d','cfg[cap]'],['dock','tools','d','expone'],['conn','tools','d','get_tools'],['item','getdata','d','uuid'],['getdata','handle','d','handle'],['key','llm','d','clave'],['dock','logf','d','stderr'],
+['ui','run','e','Correr'],['run','conn','e','abre sesión'],['conn','dock','e','conecta'],['run','agent','e','crea y ejecuta'],['agent','wrap','e','llama tools'],['wrap','dock','eg','invoca'],['wrap','trace','e','registra'],['agent','resp','e','responde'],
+['resp','cmp','e',''],['trace','cmp','e',''],['gans','cmp','e',''],['gseq','cmp','e',''],['cmp','show','e',''],['show','ui','e','muestra'],
+['item','agent','c','query (cap 1-3) o context + instrucciones (cap 4)'],['tools','agent','c','esquemas JSON de las tools'],['handle','agent','c','initial_data_handle'],['llm','agent','c','modelo'],['maxit','agent','c','límite de pasos'],
+['item','orq','g','instrucción (coarse)'],['orq','plan','g','reescribe subtareas'],['plan','orq','g','plan actualizado'],['orq','sel','g','subtarea actual (fine)'],['tools','sel','g','catálogo de tools'],['sel','wrap','g','tool + argumentos'],['wrap','parser','g','respuesta cruda'],['parser','plan','g','resultado compacto'],['orq','resp','g','termina y responde'],['inp','tb','t','instrucciones'],['gold','tb','t','soluciones'],['trace','tb','t','trayectorias'],['evalr','tb','t','solo las válidas'],['tools','gen','t','muestrea tools'],['gen','tb','t','instrucciones nuevas'],['orq','dfsdt','t','expande ramas'],['parser','dfsdt','t','evalúa resultado'],['dfsdt','plan','t','avanza o retrocede'],['dfsdt','tb','t','anota secuencias válidas'],['tools','ret','t','documentación'],['item','ret','t','instrucción'],['tb','ret','t','entrena'],['ret','sel','t','top-k tools'],['tb','tllama','t','fine-tuning'],['tllama','llm','t','modelo alterno'],['trace','toolev','t','trayectoria'],['resp','toolev','t','respuesta'],['gans','toolev','t','esperada'],['toolev','rep','t','pass / win rate'],['item','linker','l','pregunta'],['orq','linker','l','pide vincular'],['linker','vs','l','recuperación semántica'],['vs','linker','l','candidatos'],['tools','vs','l','indexa descripciones'],['linker','dock','l','exploración'],['dock','linker','l','resultado truncado'],['linker','slinked','l','expande y verifica'],['slinked','sel','l','solo estas tools'],['slinked','agent','l','contexto reducido'],['slinked','srr','l','se evalúa'],['gseq','srr','l','tools de referencia'],['srr','rep','l','SRR y tokens'],
+['trace','evalr','m','trayectoria'],['gseq','evalr','m','esperada'],['resp','evalr','m','respuesta'],['gans','evalr','m','esperada'],['evalr','diag','m','fallos'],['evalr','rep','m','métricas'],['diag','rep','m','causas'],['rep','csv','m','escribe'],
+['orq','gq','m','consulta'],['diag','gq','m','consulta'],['gq','sel','m','tools por capability'],['evalr','orq','m','reintentar']];
+const LY={d:'Datos',e:'Ejecución',c:'Contexto del agente',m:'Multiagentes',g:'Bucle RestGPT',t:'ToolLLM',l:'AutoLink'},ROL3={linker:'Agente que reformula el schema linking como exploración iterativa: explora, recupera, verifica y expande el subconjunto, sin ver el esquema completo.',vs:'Segundo entorno de AutoLink: búsqueda semántica sobre el esquema. Aquí sería un índice de descripciones de tools.',dock:'Primer entorno de AutoLink (la base de datos viva). Aquí, los servidores MCP que el agente puede explorar.',slinked:'S_linked: el subconjunto relevante. Reemplaza al catálogo completo en el contexto del agente.',srr:'El paper mide el strict recall rate: qué proporción de los elementos de referencia entra en S_linked. Aquí se calcularía sobre tools.',gseq:'Da la verdad de referencia para medir el SRR sobre tools.',tools:'El catálogo completo, que el agente no debería recibir entero.',sel:'Recibe S_linked en lugar de todo el catálogo.',ret:'Es la parte de recuperación semántica; AutoLink la combina con exploración directa.',orq:'Podría invocar al Tool Linker antes de planificar cada subtarea.',parser:'Equivale a recortar los resultados largos; el paper trunca las filas devueltas.'},ROL2={tb:'ToolBench: el dataset de instrucción–solución. Aquí se armaría con las preguntas y respuestas de train más las trayectorias que pasen la evaluación.',gen:'Generación sintética de instrucciones de una o varias tools, como en ToolBench.',dfsdt:'DFSDT: búsqueda en profundidad con retroceso. Supera a ReAct, que sigue un solo camino sin volver atrás. Sirve para anotar datos y para inferir.',ret:'API Retriever: recupera las tools relevantes de un catálogo enorme antes de decidir.',toolev:'ToolEval: mide Pass rate y Win rate.',tllama:'ToolLLaMA: modelo base afinado con ToolBench para ejecutar APIs.',inp:'Equivale a las instrucciones de ToolBench.',gold:'Equivale a la solución anotada de ToolBench.',dock:'Equivale al catálogo de APIs reales (en ToolLLM, RapidAPI).',agent:'ReAct lineal: es el punto débil que DFSDT corrige con backtracking.',sel:'El API Retriever le entrega primero las top-k tools.',orq:'Su estrategia de búsqueda puede ser DFSDT en lugar de un plan lineal.',trace:'Las trayectorias válidas se vuelven datos de entrenamiento.',evalr:'Su versión ToolEval calcula Pass y Win rate.',llm:'Puede sustituirse por un modelo afinado con el dataset.'},ROL={orq:'Planner. Planificación coarse-to-fine online: parte la instrucción en subtareas y, tras cada resultado parseado, reescribe el plan.',sel:'API Selector. Para la subtarea actual elige la tool y arma los argumentos leyendo sus esquemas.',wrap:'Caller. Ejecuta la llamada (en RestGPT, la petición HTTP) y deja la traza.',parser:'Response Parser. Extrae de la respuesta cruda solo lo que la subtarea necesita (en RestGPT, según el esquema de la respuesta).',plan:'Estado que hace posible la planificación online: subtareas, cuáles están hechas y con qué resultado.',agent:'Hoy hace de Planner, Selector y Caller en un solo ciclo ReAct; RestGPT los separa en módulos.',item:'Entrada del Planner: la instrucción del usuario.',tools:'Documentación de las APIs que lee el API Selector (en RestGPT, la especificación OpenAPI).',dock:'Las APIs externas a las que el LLM se conecta.',evalr:'No es parte de RestGPT: evaluación posterior contra la referencia de VAKRA.',diag:'No es parte de RestGPT: análisis posterior de los fallos.',gq:'No es parte de RestGPT: consulta de grafo que apoya al API Selector.'},TY={s:'Fuente de datos',c:'Código',r:'Dato en ejecución',o:'Salida',a:'Agente'},TX={s:.08,c:.3,r:.55,o:.9,a:.8};
+const on={d:1,e:1,c:1,m:1,g:1,t:1,l:1};let sel=null,dir='both',hl=null,alpha=1,drag=null;
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',svg=$('#g'),P=$('#p');
+const mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const W=()=>svg.clientWidth||800,H=()=>svg.clientHeight||500;
+const nodes=N.map((n,i)=>({id:n[0],label:n[1],t:n[2],p:n[3],i:n[4],w:n[5],x:TX[n[2]]*W()+(i%5)*9,y:(i*83%H()*.8)+40,vx:0,vy:0}));
+const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const E=R.map(r=>({a:by[r[0]],b:by[r[1]],l:r[2],t:r[3]}));
+const gE=mk('g'),gN=mk('g');svg.append(gE,gN);
+E.forEach(e=>{e.el=mk('path',{class:'e '+e.l[0],'marker-end':'url(#ar)'});const t=mk('title');t.textContent=e.a.label+' → '+e.b.label+(e.t?': '+e.t:'');e.el.append(t);gE.append(e.el)});
+nodes.forEach(n=>{n.el=mk('g',{class:'n',tabindex:0,role:'button','aria-label':n.label});
+ n.el.append(mk('circle',{r:n.p?10:12,fill:n.p?'none':`var(--${n.t})`,stroke:`var(--${n.t})`,'stroke-width':2.4,'stroke-dasharray':n.p?'3 2':'0'}));
+ const t=mk('text',{y:-17,'text-anchor':'middle'});t.textContent=n.label;n.el.append(t);gN.append(n.el);
+ n.el.onpointerdown=ev=>{drag=n;n.moved=0;n.el.setPointerCapture(ev.pointerId);pick(n.id);alpha=.5;loop()};
+ n.el.onpointermove=ev=>{if(drag===n){const r=svg.getBoundingClientRect();n.x=ev.clientX-r.left;n.y=ev.clientY-r.top;n.moved=1}};
+ n.el.onpointerup=()=>{drag=null};n.el.onkeydown=ev=>{if(ev.key==='Enter')pick(n.id)}});
+const vis=e=>[...e.l].some(k=>on[k]);
+function tick(){const w=W(),h=H(),vE=E.filter(vis);
+ for(const a of nodes){a.vx+=(TX[a.t]*w+w*.05-a.x)*.006;a.vy+=(h/2-a.y)*.004;
+  for(const b of nodes){if(a===b)continue;const dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy+.1;if(d<70000){const f=2600/d;a.vx+=dx*f;a.vy+=dy*f}}}
+ for(const e of vE){const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.hypot(dx,dy)||1,f=(d-120)*.01,fx=dx/d*f,fy=dy/d*f;e.a.vx+=fx;e.a.vy+=fy;e.b.vx-=fx;e.b.vy-=fy}
+ for(const n of nodes){if(n!==drag){n.x+=n.vx*alpha;n.y+=n.vy*alpha}n.vx*=.75;n.vy*=.75;n.x=Math.max(20,Math.min(w-20,n.x));n.y=Math.max(30,Math.min(h-14,n.y))}alpha*=.985}
+function draw(){const v=E.filter(vis);const deg=new Set();v.forEach(e=>{deg.add(e.a.id);deg.add(e.b.id)});
+ for(const e of E){const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.hypot(dx,dy)||1,k=14/d;e.el.setAttribute('d',`M${e.a.x+dx*k},${e.a.y+dy*k}L${e.b.x-dx*k},${e.b.y-dy*k}`);
+  e.el.style.display=vis(e)?'':'none';e.el.style.opacity=hl?(hl.e.has(e)?1:.08):.85}
+ for(const n of nodes){n.el.setAttribute('transform',`translate(${n.x},${n.y})`);n.el.style.opacity=hl?(hl.n.has(n.id)?1:.15):(deg.has(n.id)?1:.25);n.el.querySelector('circle').setAttribute('stroke-width',n.id===sel?5:2.4)}}
+let raf=0;function loop(){cancelAnimationFrame(raf);const f=()=>{tick();draw();if(alpha>.02||drag)raf=requestAnimationFrame(f)};f()}
+function reach(id,d){const n=new Set([id]),es=new Set(),q=[id],v=E.filter(vis);
+ while(q.length){const c=q.pop();for(const e of v){if((d!=='up')&&e.a.id===c){es.add(e);if(!n.has(e.b.id)){n.add(e.b.id);q.push(e.b.id)}}
+  if((d!=='down')&&e.b.id===c){es.add(e);if(!n.has(e.a.id)){n.add(e.a.id);q.push(e.a.id)}}}}return{n,e:es}}
+function pick(id,d){sel=id;dir=d||dir;hl=reach(id,dir);panel()}
+const li=(e,o)=>`<li>${esc(o.label)}${e.t?` <span class="bg">· ${esc(e.t)}</span>`:''}</li>`;
+function panel(){
+ if(!sel){const c=E.filter(e=>e.l==='c'&&e.b.id==='agent');
+  P.innerHTML=`<h3>Qué se pega a la petición del agente</h3><p class="bg">Capa «Contexto del agente». Todo esto entra a agent.run(…):</p><ul>${c.map(e=>li(e,e.a)).join('')}</ul>
+  <h4>Cómo leer el grafo</h4><p>Toca un nodo para ver qué información da y de dónde sale. Arrastra para reacomodar. Apaga capas arriba para ver solo una parte.</p>
+  <h4>Leyenda</h4><div class="lg">${Object.keys(TY).map(k=>`<span><i style="background:var(--${k})"></i>${TY[k]}</span>`).join('')}</div><p class="bg" style="margin-top:6px">Línea punteada y círculo vacío: propuesto, no existe en el notebook.</p>`;return}
+ const n=by[sel],vi=E.filter(vis),inn=vi.filter(e=>e.b===n),out=vi.filter(e=>e.a===n);
+ P.innerHTML=`<h3>${esc(n.label)}</h3><p class="bg">${TY[n.t]} ${n.p?'<span class="pr">propuesto</span>':''}</p>
+ <h4>Qué información da</h4><p>${esc(n.i)}</p><h4>Dónde se obtiene</h4><p>${esc(n.w)}</p>${ROL[n.id]?`<h4>Rol en RestGPT</h4><p>${esc(ROL[n.id])}</p>`:''}${ROL2[n.id]?`<h4>Rol en ToolLLM</h4><p>${esc(ROL2[n.id])}</p>`:''}${ROL3[n.id]?`<h4>Rol en AutoLink</h4><p>${esc(ROL3[n.id])}</p>`:''}
+ <h4>Entra desde</h4><ul>${inn.map(e=>li(e,e.a)).join('')||'<li class="bg">nada (es origen)</li>'}</ul>
+ <h4>Alimenta a</h4><ul>${out.map(e=>li(e,e.b)).join('')||'<li class="bg">nada (es destino final)</li>'}</ul>
+ <h4>Alcance en el grafo</h4><div class="q">${[['up','Aguas arriba'],['down','Aguas abajo'],['both','Ambos']].map(([k,t])=>`<button class="${dir===k?'on':''}" data-d="${k}">${t}</button>`).join('')}</div>
+ <p class="bg" style="margin-top:6px">${hl.n.size-1} nodos alcanzados: ${[...hl.n].filter(x=>x!==sel).map(x=>esc(by[x].label)).join(', ')||'ninguno'}</p>`;
+ P.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{pick(sel,b.dataset.d);draw()})}
+$('#ly').innerHTML=Object.keys(LY).map(k=>`<label><input type="checkbox" checked data-l="${k}"><span style="color:var(--e${k})">━</span> ${LY[k]}</label>`).join('');
+document.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{on[c.dataset.l]=c.checked?1:0;if(sel)hl=reach(sel,dir);alpha=.8;loop();panel()});
+const PS=[['¿Cómo es el bucle RestGPT?','orq','both',{d:0,e:0,c:0,m:0,g:1}],['¿De dónde sale la respuesta esperada?','gans','up',{d:1,e:0,c:0,m:0,g:0}],['¿Qué entra a la petición del agente?','agent','up',{d:0,e:0,c:1,m:0,g:0}],['¿Qué se rompe si cambia TRACE?','trace','down',{d:1,e:1,c:1,m:1,g:1}],['¿Qué hace la capa de evaluación?','evalr','both',{d:0,e:0,c:0,m:1,g:0}],['¿Cómo se arma el dataset?','tb','up',{t:1}],['¿Dónde entra DFSDT?','dfsdt','both',{g:1,t:1}],['¿Cómo se vinculan las tools?','linker','both',{l:1}],['¿Cómo se mide el recall?','srr','up',{l:1}],['Limpiar','',,]];
+$('#ps').innerHTML=PS.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PS[b.dataset.p];
+ if(!p[1]){sel=null;hl=null;Object.keys(on).forEach(k=>on[k]=1)}else{Object.keys(on).forEach(k=>on[k]=0);Object.assign(on,p[3])};
+ document.querySelectorAll('[data-l]').forEach(c=>c.checked=!!on[c.dataset.l]);
+ if(p[1])pick(p[1],p[2]);else panel();alpha=.8;loop()});
+addEventListener('resize',()=>{alpha=.5;loop()});panel();loop();
+</script></body></html>
